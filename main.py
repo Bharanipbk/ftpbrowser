@@ -129,14 +129,18 @@ class MainWindow(QMainWindow):
         local_header = QHBoxLayout()
         local_header.addWidget(QLabel("<b>Local Browser</b>"))
         
-        self.btn_local_back = QPushButton("←")
-        self.btn_local_back.setFixedWidth(30)
+        self.btn_local_back = QPushButton()
+        self.btn_local_back.setIcon(self.style().standardIcon(QStyle.StandardPixmap.SP_ArrowBack))
+        self.btn_local_back.setObjectName("nav_btn")
+        self.btn_local_back.setFixedWidth(35)
         self.btn_local_back.setEnabled(False)
         self.btn_local_back.clicked.connect(self.on_local_back)
         local_header.addWidget(self.btn_local_back)
 
-        self.btn_local_up = QPushButton("↑")
-        self.btn_local_up.setFixedWidth(30)
+        self.btn_local_up = QPushButton()
+        self.btn_local_up.setIcon(self.style().standardIcon(QStyle.StandardPixmap.SP_ArrowUp))
+        self.btn_local_up.setObjectName("nav_btn")
+        self.btn_local_up.setFixedWidth(35)
         self.btn_local_up.clicked.connect(self.on_local_up)
         local_header.addWidget(self.btn_local_up)
 
@@ -164,19 +168,25 @@ class MainWindow(QMainWindow):
         remote_header = QHBoxLayout()
         remote_header.addWidget(QLabel("<b>Remote Server</b>"))
         
-        self.btn_remote_back = QPushButton("←")
-        self.btn_remote_back.setFixedWidth(30)
+        self.btn_remote_back = QPushButton()
+        self.btn_remote_back.setIcon(self.style().standardIcon(QStyle.StandardPixmap.SP_ArrowBack))
+        self.btn_remote_back.setObjectName("nav_btn")
+        self.btn_remote_back.setFixedWidth(35)
         self.btn_remote_back.setEnabled(False)
         self.btn_remote_back.clicked.connect(self.on_remote_back)
         remote_header.addWidget(self.btn_remote_back)
 
-        self.btn_remote_up = QPushButton("↑")
-        self.btn_remote_up.setFixedWidth(30)
+        self.btn_remote_up = QPushButton()
+        self.btn_remote_up.setIcon(self.style().standardIcon(QStyle.StandardPixmap.SP_ArrowUp))
+        self.btn_remote_up.setObjectName("nav_btn")
+        self.btn_remote_up.setFixedWidth(35)
         self.btn_remote_up.clicked.connect(self.on_remote_up)
         remote_header.addWidget(self.btn_remote_up)
 
-        self.btn_remote_refresh = QPushButton("↻")
-        self.btn_remote_refresh.setFixedWidth(30)
+        self.btn_remote_refresh = QPushButton()
+        self.btn_remote_refresh.setIcon(self.style().standardIcon(QStyle.StandardPixmap.SP_BrowserReload))
+        self.btn_remote_refresh.setObjectName("nav_btn")
+        self.btn_remote_refresh.setFixedWidth(35)
         self.btn_remote_refresh.clicked.connect(self.refresh_remote)
         remote_header.addWidget(self.btn_remote_refresh)
 
@@ -352,10 +362,14 @@ class MainWindow(QMainWindow):
                 padding: 5px; border-radius: 3px; color: white;
             }
             QPushButton {
-                background-color: #3498db; border: none; padding: 5px 15px;
+                background-color: #3498db; border: none; padding: 5px;
                 border-radius: 3px; font-weight: bold;
             }
             QPushButton:hover { background-color: #2980b9; }
+            QPushButton#nav_btn {
+                padding: 0px;
+                font-size: 18px;
+            }
             QTreeView, QTreeWidget {
                 background-color: #222; border: 1px solid #333;
                 gridline-color: #333;
